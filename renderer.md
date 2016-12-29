@@ -1,12 +1,21 @@
 #Роль
 Этот модуль отвечает за отрисовку примитивов и вывод изображений.
 Так же суда могут быть добавлены методы для отрисовки игровых объектов.
+##Структуры
+####Точка
+Тут всё понятно:
+    typedef struct 
+    {
+	    double x;
+	    double y;
+    } Point;
+
 ##Методы
 ####Вывод изображения по координатам
-`void draw_image_coord(SDL_Surface *surface, int x, int y)` выводит изображение `surface` по заданным координатам `x, y`. Отсчет координат ведется от верхнего левого края окна.
+`void draw_image_coord(SDL_Surface *surface, Point dst)` выводит изображение `surface` по заданной координате `dst`. Отсчет координат ведется от верхнего левого края окна.
 ####Вывод изображения по координатам со смещением от верхнего левого края окна
-`void draw_image_coord_offset(SDL_Surface *surface, int x, int y, int x_offset, int y_offset)` выводит изображение `surface` по заданным координатам `x, y`. Отсчет координат ведется от точки `xOffset, yOffset`.
+`void draw_image_coord_offset(SDL_Surface *surface, Point dst, Point offset)` выводит изображение `surface` по заданной координате `dst`. Отсчет координат ведется от точки `offset`.
 ####Рисование точки заданного цвета
-`void draw_point(SDL_Surface *surface, int x, int y, Uint32 color)` по заданным координатам `x, y` ставит на поверхности `surface` точку цвета `color` (цвет можно задать через `SDL_MapRGBA(surface->format, r, g, b, a)`). Отсчет координат ведется от верхнего левого края окна.
+`void draw_point(SDL_Surface *surface, Point dst, Uint32 color)` по заданной координате `dst` ставит на поверхности `surface` точку цвета `color` (цвет можно задать через `SDL_MapRGBA(surface->format, r, g, b, a)`).
 ####Рисование линии заданного цвета по координатам 
-`void draw_line(SDL_Surface *surface, int x0, int y0, int x1, int y1, Uint32 color)` на поверхности `surface` рисует линию цвета `color` (цвет можно задать через `SDL_MapRGBA(surface->format, r, g, b, a)`) от точки `x0, y0` до `x1, y1`. Отсчет координат ведется от верхнего левого края окна.
+`void draw_line(SDL_Surface *surface, Point begin, Point end, Uint32 color)` на поверхности `surface` рисует линию цвета `color` (цвет можно задать через `SDL_MapRGBA(surface->format, r, g, b, a)`) от точки `begin` до `end`.
