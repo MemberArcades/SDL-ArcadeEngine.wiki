@@ -5,7 +5,7 @@
 ####Вывод изображения по координатам
 `void draw_image_coord(SDL_Surface *surface, int x, int y)` выводит изображение `surface` по заданным координатам `x, y`. Отсчет координат ведется от верхнего левого края окна.
 ####Вывод изображения по координатам со смещением от верхнего левого края окна
-`void draw_image_coord_offset(SDL_Surface *surface, int x, int y, int xOffset, int yOffset)` выводит изображение `surface` по заданным координатам `x, y`. Отсчет координат ведется от точки `xOffset, yOffset`.
+`void draw_image_coord_offset(SDL_Surface *surface, int x, int y, int x_offset, int y_offset)` выводит изображение `surface` по заданным координатам `x, y`. Отсчет координат ведется от точки `xOffset, yOffset`.
 ####Рисование точки заданного цвета
 `void draw_point(SDL_Surface *surface, int x, int y, Uint32 color)` по заданным координатам `x, y` ставит на поверхности `surface` точку цвета `color` (цвет можно задать через `SDL_MapRGBA(surface->format, r, g, b, a)`). Отсчет координат ведется от верхнего левого края окна.
 ####Рисование линии заданного цвета по координатам 
